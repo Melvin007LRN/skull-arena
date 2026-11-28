@@ -21,7 +21,9 @@ function hauteurEcran() {
   const nav = navigator as Navigator & { standalone?: boolean };
   const appli = nav.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
   const portrait = window.innerHeight > window.innerWidth;
-  const h = appli && portrait ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
+  const iphone = /iphone|ipod/i.test(navigator.userAgent);
+  // Seulement sur iPhone : sur Android, screen.height compte la barre de navigation et l'écran déborderait.
+  const h = iphone && appli && portrait ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
   document.documentElement.style.setProperty('--hauteur-ecran', `${h}px`);
 }
 hauteurEcran();

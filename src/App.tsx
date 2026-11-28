@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import { EcranAttente } from './composants/Attente.tsx';
 import type { Session } from '@supabase/supabase-js';
 import { supabase, messageErreur } from './lib/supabase.ts';
@@ -111,6 +111,24 @@ export function App() {
   }, [profil, repriseFaite]);
 
   const versAccueil = useCallback(() => setEcran(ACCUEIL), []);
+
+  // Bouton « Retour » d'Android (et du navigateur sur PC) : on revient à l'accueil au lieu de fermer l'appli.
+  // En pleine partie, il ne fait rien (on ne quitte pas une partie par erreur : il y a le bouton prévu pour ça).
+  const ecranRef = useRef(ecran);
+  ecranRef.current = ecran;
+  useEffect(() => {
+    if (ecran.nom !== 'accueil' && !window.history.state?.skull) window.history.pushState({ skull: true }, '');
+  }, [ecran]);
+  useEffect(() => {
+    const retour = () => {
+      const e = ecranRef.current;
+      if (e.nom === 'accueil') return;
+      if (e.nom === 'salon') { window.history.pushState({ skull: true }, ''); return; }
+      setEcran(ACCUEIL);
+    };
+    window.addEventListener('popstate', retour);
+    return () => window.removeEventListener('popstate', retour);
+  }, []);
 
   // Toucher une notification alors que l'appli est déjà ouverte : on suit son lien.
   useEffect(() => {

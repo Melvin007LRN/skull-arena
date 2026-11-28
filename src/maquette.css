@@ -588,3 +588,12 @@ body:has(.ecran-accueil.cr) { height: var(--hauteur-ecran, 100%) !important; bot
 .chrono-gauche small { font-size: 10px; margin-left: 1px; }
 .chrono-gauche.urgent { border-color: #ff4a5e; color: #fff; background: rgba(150, 20, 35, .9); box-shadow: 0 0 14px #ff3040; animation: chrono-pouls2 .5s ease-in-out infinite alternate; }
 @keyframes chrono-pouls2 { to { transform: translateY(-50%) scale(1.12); } }
+
+/* Ordinateur (Windows) : barres de défilement sombres et fines, curseur main sur ce qui se touche */
+@media (pointer: fine) {
+  * { scrollbar-width: thin; scrollbar-color: #6b4a1c rgba(0, 0, 0, .3); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: rgba(0, 0, 0, .3); }
+  ::-webkit-scrollbar-thumb { background: #6b4a1c; border-radius: 8px; }
+  button:not(:disabled), [role="button"], .carte-main, .rk-zone, .rk-croix { cursor: pointer; }
+}

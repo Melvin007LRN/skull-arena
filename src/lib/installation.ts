@@ -33,7 +33,10 @@ export const estInstallee = () =>
 
 export const estIPhone = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-/** 'pret' : bouton d'installation disponible (Android/Chrome) · 'iphone' : instructions Safari · 'installee' · 'indisponible' */
+export const estAndroid = () => /android/i.test(navigator.userAgent);
+export const estOrdinateur = () => !estIPhone() && !estAndroid() && !matchMedia('(pointer: coarse)').matches;
+
+/** 'pret' : bouton d'installation · 'iphone' : instructions Safari · 'android' / 'ordinateur' : instructions du navigateur · 'installee' */
 export function useInstallation() {
   const [, maj] = useState(0);
   useEffect(() => {
@@ -41,7 +44,7 @@ export function useInstallation() {
     abonnes.add(f);
     return () => { abonnes.delete(f); };
   }, []);
-  const etat = estInstallee() ? 'installee' : invitation ? 'pret' : estIPhone() ? 'iphone' : 'indisponible';
+  const etat = estInstallee() ? 'installee' : invitation ? 'pret' : estIPhone() ? 'iphone' : estAndroid() ? 'android' : estOrdinateur() ? 'ordinateur' : 'indisponible';
   const installer = async () => {
     if (!invitation) return;
     await invitation.prompt();

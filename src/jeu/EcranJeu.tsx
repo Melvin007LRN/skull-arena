@@ -217,6 +217,8 @@ export function EcranJeu({ partieId, membres, moi, hote, retourAccueil }: {
   // En partie, on tente le plein écran et le verrouillage en paysage (fonctionne sur Android).
   useEffect(() => {
     const verrouiller = async () => {
+      // Sur ordinateur (souris), on ne force pas le plein écran : la fenêtre reste comme le joueur l'a choisie.
+      if (!matchMedia('(pointer: coarse)').matches) return;
       try {
         if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
         await (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.('landscape');
